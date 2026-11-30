@@ -500,6 +500,12 @@ GitHub 有 9 个能力：仓库详情、用户资料、用户的仓库、仓库�
 }
 ```
 
+<!-- company-info -->
+## Company
+
+EveryInfra LLC · 30 N Gould St, Ste N, Sheridan, WY 82801, USA · +1 (307) 418-3419 · [everyinfra.com](https://everyinfra.com)
+<!-- /company-info -->
+
 ## License
 
 MIT
