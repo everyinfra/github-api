@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public GitHub data with Python or curl. You can read a repository's details, its issues and pull requests and its contributors, and look up a user's profile and repositories. You need one EveryInfra API key. You do not need a GitHub account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.96 per 1,000 calls (about $0.00096 per call). Failed calls and empty results are not charged. The EveryInfra GitHub API has 9 capabilities, all listed on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+This repo reads public GitHub data with Python or curl. You can read a repository's details, its issues and pull requests and its contributors, and look up a user's profile and repositories. You need one EveryInfra API key. You do not need a GitHub account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.96 per 1,000 calls (about $0.00096 per call). Failed calls and empty results are not charged. The EveryInfra GitHub API has 9 capabilities, all listed on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py repos <username> --out user_repos.csv
 - `issues` returns both issues and pull requests; `is_pull_request` tells them apart. By default only open ones are listed.
 - For `user` and `repos`, pass a username, for example the `username` from a `contributors` result. Organization accounts work too.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=github-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_mcp>
 
 ### Price
 
@@ -75,8 +75,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `user_repositories` | $0.96 |
 
 - Billing is per call, about $0.00096 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
-- Prices for the other 4 GitHub capabilities are on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_pricing>
+- Prices for the other 4 GitHub capabilities are on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -110,7 +110,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `pushed_at` | Time of the last code push, ISO 8601 UTC. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/github-api/repository?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+All parameters and fields: <https://everyinfra.com/en/github-api/repository?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_fields_repository>
 
 #### `repository_issues` (Repository issues and PRs)
 
@@ -137,7 +137,7 @@ All parameters and fields: <https://everyinfra.com/en/github-api/repository?utm_
 | `updated_at` | Last update time, ISO 8601 UTC. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/github-api/repository_issues?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+All parameters and fields: <https://everyinfra.com/en/github-api/repository_issues?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_fields_repository_issues>
 
 #### `contributors` (repository contributors)
 
@@ -152,7 +152,7 @@ All parameters and fields: <https://everyinfra.com/en/github-api/repository_issu
 | `account_type` | Account type: User, Bot or Organization. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/github-api/contributors?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+All parameters and fields: <https://everyinfra.com/en/github-api/contributors?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_fields_contributors>
 
 #### `user` (user profile)
 
@@ -173,7 +173,7 @@ All parameters and fields: <https://everyinfra.com/en/github-api/contributors?ut
 | `created_at` | Creation time, same format as posted_at. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/github-api/user?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+All parameters and fields: <https://everyinfra.com/en/github-api/user?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_fields_user>
 
 #### `user_repositories` (user repositories)
 
@@ -202,7 +202,7 @@ All parameters and fields: <https://everyinfra.com/en/github-api/user?utm_source
 | `language` | Main programming language, such as Python; absent when GitHub does not detect a language. |
 | `license` | License name, such as MIT License; absent when none is declared. |
 
-All parameters and fields: <https://everyinfra.com/en/github-api/user_repositories?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+All parameters and fields: <https://everyinfra.com/en/github-api/user_repositories?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_fields_user_repositories>
 
 ### FAQ
 
@@ -212,11 +212,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.81 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+Billing is per call, from $0.81 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_faq>
 
 **Can I connect the GitHub API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_faq>.
 
 **What legal points apply when I use GitHub data?**
 
@@ -236,7 +236,7 @@ The EveryInfra GitHub API has 9 capabilities:
 - repository forks
 - trending list
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=en_faq>
 
 ### Tested
 
@@ -252,7 +252,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 GitHub 公开数据：读仓库详情、Issue 与 PR 列表和贡献者，查用户资料和用户名下的仓库。只需一把 EveryInfra API Key，不用 GitHub 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.96（每次约 $0.00096），失败和空结果不收费。GitHub 共 9 个能力：<https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+本仓库用 Python 或 curl 读 GitHub 公开数据：读仓库详情、Issue 与 PR 列表和贡献者，查用户资料和用户名下的仓库。只需一把 EveryInfra API Key，不用 GitHub 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.96（每次约 $0.00096），失败和空结果不收费。GitHub 共 9 个能力：<https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -272,7 +272,7 @@ python main.py repos <用户名> --out user_repos.csv
 - `issues` 同时返回 Issue 和 PR，用 `is_pull_request` 区分；默认只列 open 的。
 - `user` 和 `repos` 传用户名，可用 `contributors` 结果里的 `username`；组织账号也可以。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=github-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -310,7 +310,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -323,8 +323,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 用户的仓库 | `user_repositories` | $0.96 |
 
 - 按调用次数计费，每次约 $0.00096；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
-- GitHub 其他 4 个能力的单价见平台页 <https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_pricing>
+- GitHub 其他 4 个能力的单价见平台页 <https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -358,7 +358,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `pushed_at` | 最近一次推送代码的时间，ISO 8601 UTC（repository / user_repositories / forks）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/github-api/repository?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+完整参数和字段：<https://everyinfra.com/github-api/repository?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_fields_repository>
 
 #### `repository_issues`（仓库的 Issue 与 PR）
 
@@ -385,7 +385,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `updated_at` | 最近更新时间，ISO 8601 UTC。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/github-api/repository_issues?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+完整参数和字段：<https://everyinfra.com/github-api/repository_issues?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_fields_repository_issues>
 
 #### `contributors`（仓库贡献者）
 
@@ -400,7 +400,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `account_type` | 账号类型：User、Bot 或 Organization。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/github-api/contributors?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+完整参数和字段：<https://everyinfra.com/github-api/contributors?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_fields_contributors>
 
 #### `user`（用户资料）
 
@@ -421,7 +421,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `created_at` | 创建时间，格式同 posted_at。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/github-api/user?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+完整参数和字段：<https://everyinfra.com/github-api/user?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_fields_user>
 
 #### `user_repositories`（用户的仓库）
 
@@ -450,7 +450,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `language` | 仓库的主要编程语言，如 Python；GitHub 没判定出语言时不返回这个字段。 |
 | `license` | 开源许可证名称（如 MIT License）；没声明时没有；分叉列表不给。 |
 
-完整参数和字段：<https://everyinfra.com/github-api/user_repositories?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+完整参数和字段：<https://everyinfra.com/github-api/user_repositories?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_fields_user_repositories>
 
 ### 常见问题
 
@@ -460,11 +460,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.81 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+按调用次数计费，每千次 $0.81 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_faq>
 
 **能把 GitHub 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_faq>。
 
 **用 GitHub 数据要注意哪些合规问题？**
 
@@ -472,7 +472,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 GitHub 的哪些数据？**
 
-GitHub 有 9 个能力：仓库详情、用户资料、用户的仓库、仓库的 Issue 与 PR、Issue 搜索、Issue 评论、仓库贡献者、仓库分叉、热榜。每个能力的参数和返回字段见平台页 <https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api>
+GitHub 有 9 个能力：仓库详情、用户资料、用户的仓库、仓库的 Issue 与 PR、Issue 搜索、Issue 评论、仓库贡献者、仓库分叉、热榜。每个能力的参数和返回字段见平台页 <https://everyinfra.com/github-api?utm_source=github&utm_medium=example_repo&utm_campaign=github-api&utm_content=zh_faq>
 
 ### 实测记录
 
